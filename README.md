@@ -1,10 +1,10 @@
 # Calculadora Animada
 
-Calculadora con interfaz y personaje animados, creada con Python, Kivy y KivyMD.
+Calculadora con interfaz y personaje animados, creada con Python y Kivy.
 
 ## Ejecutar en el ordenador
 
-Se recomienda Python 3.10 o 3.11. Instala las dependencias y ejecuta la aplicación:
+Instala las dependencias y ejecuta la aplicación:
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -26,7 +26,7 @@ y puede tardar varios minutos.
 
 ## Crear el APK con GitHub Actions
 
-Al subir cambios a la rama `main`, o al iniciar manualmente **Build Android APK**
+Al subir cambios a la rama `main`, o al iniciar manualmente **Crear APK Android**
 desde la pestaña **Actions**, GitHub compila la aplicación. Al terminar, descarga
 el archivo `calculadora-animada-apk` desde los artefactos de esa ejecución.
 

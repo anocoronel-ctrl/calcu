@@ -1,7 +1,7 @@
 
-from kivymd.app import MDApp
+from kivy.app import App
 from kivy.uix.screenmanager import Screen, ScreenManager
-from kivymd.uix.button import MDRaisedButton
+from kivy.uix.button import Button
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.gridlayout import GridLayout
 from kivy.uix.label import Label
@@ -14,7 +14,7 @@ from kivy.graphics import PushMatrix, PopMatrix, Translate, Scale
 from kivy.clock import Clock
 from kivy.animation import Animation
 from kivy.core.window import Window
-from kivy.properties import NumericProperty
+from kivy.properties import ListProperty, NumericProperty
 import ast
 import operator
 import math
@@ -212,21 +212,25 @@ def calcular_seguro(expresion):
 
 
 
-class BotonMinimalista(MDRaisedButton):
+class BotonMinimalista(Button):
     """Botón con relieve, sombra y borde blanco tipo neón."""
 
+    md_bg_color = ListProperty((0.19, 0.19, 0.20, 1))
+    text_color = ListProperty((0.97, 0.97, 0.98, 1))
+    radius = ListProperty([14, 14, 14, 14])
+    elevation = NumericProperty(0)
+
     def __init__(self, **kwargs):
-        # Conserva el color que se envía desde la calculadora.
         color_fondo = kwargs.get("md_bg_color", (0.19, 0.19, 0.20, 1))
         super().__init__(**kwargs)
 
-        self.md_bg_color = color_fondo
-        self._base_color = color_fondo
-        self.elevation = 0
-        self.radius = [14, 14, 14, 14]
+        self._base_color = list(color_fondo)
         self._hover = False
+        self.background_normal = ""
+        self.background_down = ""
+        self.background_color = (0, 0, 0, 0)
+        self.color = self.text_color
 
-        # Sombra suave debajo del botón.
         with self.canvas.before:
             self._sombra_color = Color(1, 1, 1, 0.10)
             self._sombra = RoundedRectangle(
@@ -234,8 +238,13 @@ class BotonMinimalista(MDRaisedButton):
                 size=self.size,
                 radius=[15]
             )
+            self._fondo_color = Color(*self.md_bg_color)
+            self._fondo = RoundedRectangle(
+                pos=self.pos,
+                size=self.size,
+                radius=self.radius
+            )
 
-        # Dos líneas superpuestas crean un brillo blanco discreto.
         with self.canvas.after:
             self._brillo_exterior_color = Color(0.88, 0.89, 0.92, 0.18)
             self._brillo_exterior = Line(
@@ -248,15 +257,28 @@ class BotonMinimalista(MDRaisedButton):
                 width=1.15
             )
 
-        self.bind(pos=self._actualizar_dibujo, size=self._actualizar_dibujo)
+        self.bind(
+            pos=self._actualizar_dibujo,
+            size=self._actualizar_dibujo,
+            md_bg_color=self._actualizar_color,
+            text_color=self._actualizar_color_texto
+        )
         Window.bind(mouse_pos=self._detectar_mouse)
 
     def _actualizar_dibujo(self, *args):
         self._sombra.pos = (self.x + 1, self.y - 3)
         self._sombra.size = self.size
+        self._fondo.pos = self.pos
+        self._fondo.size = self.size
         rect = (self.x, self.y, self.width, self.height, 14)
         self._brillo_exterior.rounded_rectangle = rect
         self._borde.rounded_rectangle = rect
+
+    def _actualizar_color(self, instancia, color):
+        self._fondo_color.rgba = color
+
+    def _actualizar_color_texto(self, instancia, color):
+        self.color = color
 
     def _detectar_mouse(self, window, pos):
         if not self.get_root_window():
@@ -655,14 +677,11 @@ class Calculadora(Screen):
 # APLICACION
 # =====================================
 
-class MiCalculadoraApp(MDApp):
+class MiCalculadoraApp(App):
 
     def build(self):
 
         self.title = "Calculadora Animada"
-
-        self.theme_cls.theme_style = "Dark"
-        self.theme_cls.primary_palette = "Gray"
 
         administrador = ScreenManager()
 

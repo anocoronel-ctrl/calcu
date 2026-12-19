@@ -8,6 +8,7 @@ source.include_exts = py,kv,png,jpg,jpeg,atlas
 version = 1.0.0
 requirements = python3==3.14.2,hostpython3==3.14.2,kivy==2.3.2
 p4a.local_recipes = p4a-recipes
+p4a.branch = develop
 orientation = portrait
 fullscreen = 0
 

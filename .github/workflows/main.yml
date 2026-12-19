@@ -23,7 +23,7 @@ jobs:
       - name: Instalar herramientas Android
         run: |
           sudo apt-get update
-          sudo apt-get install -y autoconf automake build-essential cmake git \
+          sudo apt-get install -y ant autoconf automake build-essential cmake git \
             libffi-dev libltdl-dev libncurses5-dev libssl-dev libtool \
             openjdk-17-jdk pkg-config zlib1g-dev
           python -m pip install --upgrade pip

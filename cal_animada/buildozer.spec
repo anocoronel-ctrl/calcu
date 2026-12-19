@@ -6,7 +6,7 @@ package.domain = io.github.anocoronelctrl
 source.dir = .
 source.include_exts = py,kv,png,jpg,jpeg,atlas
 version = 1.0.0
-requirements = python3==3.12.10,hostpython3==3.12.10,kivy==2.3.2
+requirements = python3,kivy==2.3.2,charset-normalizer==3.3.2
 orientation = portrait
 fullscreen = 0
 
